@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MEXC Funding</title>
+<style>
+body{
+margin:0;
+background:#000;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family: Arial, Helvetica, sans-serif;
+}
+#timer{
+font-size:22vw;
+font-weight:900;
+color:#fff;
+letter-spacing:3vw;
+}
+</style>
+</head>
+<body>
+<div id="timer">--:--:--</div>
+<script>
+function getNextFundingUTC(){
+const now=new Date();
+const utcHour=now.getUTCHours();
+const utcMin=now.getUTCMinutes();
+const utcSec=now.getUTCSeconds();
+const totalSecNow=utcHour*3600+utcMin*60+utcSec;
+const fundingTimes=[0,8*3600,16*3600];
+let next=fundingTimes.find(t=>t>totalSecNow);
+if(next===undefined){next=fundingTimes[0]+24*3600;}
+return (next-totalSecNow)*1000;
+}
+function format(ms){
+let total=Math.floor(ms/1000);
+let h=String(Math.floor(total/3600)).padStart(2,'0');
+let m=String(Math.floor((total%3600)/60)).padStart(2,'0');
+let s=String(total%60).padStart(2,'0');
+return `${h}:${m}:${s}`;
+}
+function tick(){
+document.getElementById("timer").innerText=format(getNextFundingUTC());
+}
+setInterval(tick,1000);
+tick();
+</script>
+</body>
+</html>
